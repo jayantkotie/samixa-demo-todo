@@ -71,6 +71,7 @@ function AddItemForm({ onNewItem }) {
     const { Form, InputGroup, Button } = ReactBootstrap;
 
     const [newItem, setNewItem] = React.useState('');
+    const [priority, setPriority] = React.useState('normal');
     const [submitting, setSubmitting] = React.useState(false);
 
     const submitNewItem = e => {
@@ -78,7 +79,7 @@ function AddItemForm({ onNewItem }) {
         setSubmitting(true);
         fetch('/items', {
             method: 'POST',
-            body: JSON.stringify({ name: newItem }),
+            body: JSON.stringify({ name: newItem, priority }),
             headers: { 'Content-Type': 'application/json' },
         })
             .then(r => r.json())
@@ -99,6 +100,17 @@ function AddItemForm({ onNewItem }) {
                     placeholder="New Item"
                     aria-describedby="basic-addon1"
                 />
+                <Form.Control
+                    as="select"
+                    value={priority}
+                    onChange={e => setPriority(e.target.value)}
+                    aria-label="Priority"
+                    style={{ maxWidth: '110px' }}
+                >
+                    <option value="low">low</option>
+                    <option value="normal">normal</option>
+                    <option value="high">high</option>
+                </Form.Control>
                 <InputGroup.Append>
                     <Button
                         type="submit"
@@ -115,7 +127,7 @@ function AddItemForm({ onNewItem }) {
 }
 
 function ItemDisplay({ item, onItemUpdate, onItemRemoval }) {
-    const { Container, Row, Col, Button } = ReactBootstrap;
+    const { Container, Row, Col, Button, Badge } = ReactBootstrap;
 
     const toggleCompletion = () => {
         fetch(`/items/${item.id}`, {
@@ -159,7 +171,18 @@ function ItemDisplay({ item, onItemUpdate, onItemRemoval }) {
                     </Button>
                 </Col>
                 <Col xs={10} className="name">
-                    {item.name}
+                    {item.name}{' '}
+                    <Badge
+                        variant={
+                            item.priority === 'high'
+                                ? 'danger'
+                                : item.priority === 'low'
+                                ? 'secondary'
+                                : 'info'
+                        }
+                    >
+                        {item.priority || 'normal'}
+                    </Badge>
                 </Col>
                 <Col xs={1} className="text-center remove">
                     <Button
