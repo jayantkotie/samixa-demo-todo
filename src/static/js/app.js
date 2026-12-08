@@ -71,6 +71,7 @@ function AddItemForm({ onNewItem }) {
     const { Form, InputGroup, Button } = ReactBootstrap;
 
     const [newItem, setNewItem] = React.useState('');
+    const [priority, setPriority] = React.useState('normal');
     const [submitting, setSubmitting] = React.useState(false);
 
     const submitNewItem = e => {
@@ -78,7 +79,7 @@ function AddItemForm({ onNewItem }) {
         setSubmitting(true);
         fetch('/items', {
             method: 'POST',
-            body: JSON.stringify({ name: newItem }),
+            body: JSON.stringify({ name: newItem, priority }),
             headers: { 'Content-Type': 'application/json' },
         })
             .then(r => r.json())
@@ -99,6 +100,17 @@ function AddItemForm({ onNewItem }) {
                     placeholder="New Item"
                     aria-describedby="basic-addon1"
                 />
+                <Form.Control
+                    as="select"
+                    value={priority}
+                    onChange={e => setPriority(e.target.value)}
+                    aria-label="Priority"
+                    style={{ maxWidth: '8rem' }}
+                >
+                    <option value="low">Low</option>
+                    <option value="normal">Normal</option>
+                    <option value="high">High</option>
+                </Form.Control>
                 <InputGroup.Append>
                     <Button
                         type="submit"
@@ -160,6 +172,17 @@ function ItemDisplay({ item, onItemUpdate, onItemRemoval }) {
                 </Col>
                 <Col xs={10} className="name">
                     {item.name}
+                    {item.priority && (
+                        <span
+                            className={`badge ml-2 badge-${
+                                item.priority === 'high'
+                                    ? 'danger'
+                                    : 'secondary'
+                            }`}
+                        >
+                            {item.priority}
+                        </span>
+                    )}
                 </Col>
                 <Col xs={1} className="text-center remove">
                     <Button
