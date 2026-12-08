@@ -6,3 +6,4 @@ The application is based on the application from the getting started tutorial at
 
 ## Changes
 - Backend: items have a priority (low / normal / high, default normal).
+- UI: priority picker when adding an item, and a priority badge on each item.
