@@ -7,11 +7,13 @@ const updateItem = require('./routes/updateItem');
 const deleteItem = require('./routes/deleteItem');
 const countItems = require('./routes/countItems');
 const clearCompleted = require('./routes/clearCompleted');
+const searchItems = require('./routes/searchItems');
 
 app.use(express.json());
 app.use(express.static(__dirname + '/static'));
 
 app.get('/items/count', countItems);
+app.get('/items/search', searchItems);
 app.get('/items', getItems);
 app.post('/items', addItem);
 app.put('/items/:id', updateItem);
