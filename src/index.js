@@ -6,6 +6,7 @@ const addItem = require('./routes/addItem');
 const updateItem = require('./routes/updateItem');
 const deleteItem = require('./routes/deleteItem');
 const countItems = require('./routes/countItems');
+const clearCompleted = require('./routes/clearCompleted');
 
 app.use(express.json());
 app.use(express.static(__dirname + '/static'));
@@ -14,6 +15,7 @@ app.get('/items/count', countItems);
 app.get('/items', getItems);
 app.post('/items', addItem);
 app.put('/items/:id', updateItem);
+app.delete('/items/completed', clearCompleted);
 app.delete('/items/:id', deleteItem);
 
 db.init().then(() => {
