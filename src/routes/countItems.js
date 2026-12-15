@@ -1,3 +1,4 @@
+// Goose push/PR test
 const db = require('../persistence');
 
 // Returns how many todo items exist and how many are completed.
